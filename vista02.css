@@ -1,0 +1,22 @@
+body{
+    background: #f2f2ff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.contenedor{
+    width: 500px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow:O O 10px gray;
+}
+
+h1{
+    color: #1d4ed8;
+}
+
+h2{
+    color: #059669;
+}
