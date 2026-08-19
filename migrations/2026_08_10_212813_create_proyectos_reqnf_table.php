@@ -6,20 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('proyectos_reqnf', function (Blueprint $table) {
             $table->increments('id');
-            $table->timestamps();
+
+            $table->unsignedInteger('id_proyecto');
+            $table->unsignedInteger('id_req');
+
+            $table->foreign('id_proyecto')
+                  ->references('id_proyecto')
+                  ->on('proyectos');
+
+            $table->foreign('id_req')
+                  ->references('id_req')
+                  ->on('requerimientos_no_funcionales');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('proyectos_reqnf');

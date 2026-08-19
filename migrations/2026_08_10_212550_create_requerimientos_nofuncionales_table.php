@@ -6,32 +6,41 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('requerimientos_nofuncionales', function (Blueprint $table) {
+        Schema::create('requerimientos_no_funcionales', function (Blueprint $table) {
             $table->increments('id_req');
-            $table->string('requerimiento', 100);
-            $table->string('numero', 150);
+            $table->string('id_requerimiento', 10);
+            $table->string('nombre', 150);
             $table->text('descripcion');
-            $table->enum('prioridad', ['Alta', 'Media', 'Baja']);
-            $table->enum('categoria', ['Usabilidad','Seguridad','Rendimiento','Disponibilidad','Mantenibilidad','Portabilidad']);
+
+            $table->enum('prioridad', [
+                'Alta',
+                'Media',
+                'Baja'
+            ]);
+
+            $table->enum('categoria', [
+                'Seguridad',
+                'Rendimiento',
+                'Usabilidad',
+                'Disponibilidad',
+                'Mantenibilidad',
+                'Portabilidad'
+            ]);
+
             $table->text('valor_objetivo');
             $table->text('valor_aceptable');
             $table->text('justificacion');
             $table->text('riesgos');
             $table->text('notas');
-            $table->timestamps();
+            $table->timestamp('fecha_creacion');
+            $table->timestamp('fecha_modificacion');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('requerimientos_nofuncionales');
+        Schema::dropIfExists('requerimientos_no_funcionales');
     }
 };

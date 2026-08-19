@@ -6,27 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('clientes', function (Blueprint $table) {
-            $table->increments('id_clientes');
+            $table->increments('id_cliente');
             $table->string('nombre_empresa', 100);
             $table->string('correo_empresarial', 100)->unique();
-            $table->interger('telefono_empresa');
+            $table->integer('telefono_empresa');
             $table->string('persona_contacto', 100);
-            $table->string('correo_contacto', 100)->unique();
+            $table->string('correo_contacto', 100);
             $table->integer('telefono_contacto');
             $table->integer('celular_contacto');
-            $table->timestamps();
+            $table->timestamp('fecha_creacion');
+            $table->timestamp('fecha_modificacion');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('clientes');
